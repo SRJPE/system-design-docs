@@ -3,3 +3,5 @@
 .RData
 .Ruserdata
 .DS_Store
+# local copies pulled from Google Drive (scripts/model-output-access.R)
+models/
