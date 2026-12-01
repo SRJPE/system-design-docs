@@ -1,4 +1,61 @@
 # Functions to support push and pull of model output files to Google Drive
+#
+# Layout and naming follow model_output_storage_wy2027.md:
+#   jpe-model-output-storage/<version>/<folder>/<file>
+#   <date>-<model>-<component>[-<runyear>][-<stream>-<site>][-<scenario>]-v<version>.rds
+# gd_path() and gd_file_name() build these, so every script names files the
+# same way.
+
+library(googledrive)
+
+# ---- Sign in -----------------------------------------------------------------
+
+# Sign in to Google Drive. Set GDRIVE_EMAIL in ~/.Renviron to pick the account
+# without a prompt (needed when a script runs with Rscript). The token is
+# cached after the first sign-in.
+gd_auth <- function() {
+  email <- Sys.getenv("GDRIVE_EMAIL")
+  if (nzchar(email)) drive_auth(email = email) else drive_auth()
+}
+
+# ---- Paths and file names ----------------------------------------------------
+
+# A path under the version's root folder, e.g.
+#   gd_path("survivaltt", name, version = "0.0.0")
+#   -> "jpe-model-output-storage/0.0.0/survivaltt/<name>"
+gd_path <- function(..., version) {
+  file.path("jpe-model-output-storage", version, ...)
+}
+
+# The month folder of a forecast date: jan, feb, mar, apr or may
+gd_month_folder <- function(forecast_date) {
+  month <- tolower(format(as.Date(forecast_date), "%b"))
+  if (!month %in% c("jan", "feb", "mar", "apr", "may")) {
+    stop("no month folder for forecast date ", forecast_date, " (jan-may only)")
+  }
+  month
+}
+
+# A file name under the naming convention. Fields are separated by "-";
+# spaces within a field become "_", and everything is lower case.
+#   date       the forecast date for in-season output (<month>/btspasx, jpe);
+#              the fit date for preseason models (preseason-btspasx, inseason,
+#              survivaltt, stockrecruit, plad)
+#   run_year   btspasx abundance, plad, inseason, jpe
+#   stream, site   btspasx abundance, plad, inseason, stockrecruit (both or neither)
+#   scenario   jpe only: the capture probability scenario, plus the discharge
+#              scenario for delta files, e.g. c("btspasx", "dry")
+# e.g. gd_file_name("2027-01-15", "btspasx", "abundance", run_year = 2027,
+#                   stream = "deer creek", site = "deer creek", version = "0.0.0")
+#   -> "01152027-btspasx-abundance-2027-deer_creek-deer_creek-v0.0.0.rds"
+gd_file_name <- function(date, model, component, run_year = NULL, stream = NULL, site = NULL,
+                         scenario = NULL, version, ext = ".rds") {
+  if (xor(is.null(stream), is.null(site))) stop("gd_file_name(): give both stream and site, or neither")
+  field <- function(x) gsub(" ", "_", tolower(trimws(x)))
+  parts <- c(format(as.Date(date), "%m%d%Y"), model, component, run_year, stream, site, scenario,
+             paste0("v", version))
+  paste0(paste(vapply(parts, field, ""), collapse = "-"), ext)
+}
 
 # ---- Internal helpers --------------------------------------------------------
 
@@ -150,4 +207,51 @@ gd_read_rds_folder <- function(remote_folder) {
   })
   names(out) <- sub("\\.rds$", "", files$name)
   out
+}
+
+# ---- Uploading from a model run ----------------------------------------------
+
+# Uploads that failed this session (gd_upload())
+gd_failed <- character()
+
+# Upload a model fit as .rds, for use inside a model run. A cmdstanr fit is
+# saved with $save_object(), which reads its draws in from CmdStan's CSV
+# files first (saveRDS() alone would lose them). A failed upload warns and is
+# recorded in gd_failed instead of stopping the run, so hours of fitting are
+# not lost to a network error; call gd_report_failures() at the end.
+gd_upload <- function(obj, remote_path) {
+  ok <- tryCatch({
+    if (inherits(obj, "CmdStanFit")) {
+      tmp <- tempfile(fileext = ".rds")
+      on.exit(unlink(tmp))
+      obj$save_object(tmp)
+      gd_push(tmp, remote_path)
+    } else {
+      gd_write_rds(obj, remote_path)
+    }
+    TRUE
+  }, error = function(e) {
+    warning("Google Drive upload failed: ", remote_path, ": ", conditionMessage(e), call. = FALSE)
+    FALSE
+  })
+  if (!ok) gd_failed <<- c(gd_failed, remote_path)
+  invisible(ok)
+}
+
+# A cmdstanr fit with its draws read in, so saveRDS() of a list holding fits
+# keeps them (what $save_object() does for a single fit)
+gd_load_cmdstan <- function(fit) {
+  fit$draws()
+  try(fit$sampler_diagnostics(), silent = TRUE)
+  try(fit$init(), silent = TRUE)
+  fit
+}
+
+# Stop if any upload this session failed, naming them
+gd_report_failures <- function() {
+  if (length(gd_failed)) {
+    stop(length(gd_failed), " Google Drive upload(s) failed:\n  ",
+         paste(gd_failed, collapse = "\n  "), call. = FALSE)
+  }
+  invisible(TRUE)
 }
