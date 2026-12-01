@@ -11,12 +11,15 @@ library(googledrive)
 
 # ---- Connect -----------------------------------------------------------------
 # First run opens a browser to sign in; the token is cached for later sessions.
-# Pass email = "you@example.com" to skip the account picker.
-
-drive_auth()
+# Set GDRIVE_EMAIL=you@example.com in ~/.Renviron to skip the account picker
+# (needed when a model script runs with Rscript).
 
 # Source helper functions
-source("model-output-storage-helpers.R") # adjust filepath as needed
+source("scripts/model-output-storage-helpers.R") # adjust filepath as needed
+
+gd_auth()
+
+version <- "0.0.0" # WY 2027
 
 # ---- Examples ----------------------------------------------------------------
 # List all files within a folder
@@ -36,4 +39,33 @@ names(fits) # file names without .rds
 fits$`butte creek_2006` # access one
 
 # Push one file
-gd_write_rds(fits, "jpe-model-output-storage/test/testfit.rds")
+gd_write_rds(
+  fits$`butte creek_2006`,
+  "jpe-model-output-storage/test/testfit.rds"
+)
+
+# ---- In a model run ----------------------------------------------------------
+# Build the folder and file name with gd_path() and gd_file_name() so every
+# model names files the same way, and upload with gd_upload(): a failed
+# upload warns instead of stopping the run, and gd_report_failures() lists
+# them at the end.
+
+# A preseason model is named by its fit date. In a real run it would go to
+#   gd_path("preseason-btspasx", name, version = version), i.e.
+#   jpe-model-output-storage/0.0.0/preseason-btspasx/
+#     11152026-btspasx-abundance-2006-butte_creek-butte_creek-v0.0.0.rds
+# This example uploads to the test folder instead.
+name <- gd_file_name(Sys.Date(), "btspasx", "abundance", run_year = 2006,
+                     stream = "butte creek", site = "butte creek", version = version)
+gd_upload(fits$`butte creek_2006`, file.path("jpe-model-output-storage/test", name))
+
+# In-season output is named by the forecast date and goes in its month
+# folder; JPE output also carries its scenario:
+#   jpe-model-output-storage/0.0.0/jan/jpe/btspasx/
+#     01152027-jpe-delta-2027-btspasx-dry-v0.0.0.rds
+forecast_date <- as.Date("2027-01-15")
+gd_file_name(forecast_date, "jpe", "delta", run_year = 2027,
+             scenario = c("btspasx", "dry"), version = version)
+gd_path(gd_month_folder(forecast_date), "jpe", "btspasx", version = version)
+
+gd_report_failures()
