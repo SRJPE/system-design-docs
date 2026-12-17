@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>spring_run_jpe_production_procedure</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="spring_run_jpe_production_procedure_files/libs/clipboard/clipboard.min.js"></script>
+<script src="spring_run_jpe_production_procedure_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="spring_run_jpe_production_procedure_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="spring_run_jpe_production_procedure_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="spring_run_jpe_production_procedure_files/libs/quarto-html/popper.min.js"></script>
+<script src="spring_run_jpe_production_procedure_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="spring_run_jpe_production_procedure_files/libs/quarto-html/anchor.min.js"></script>
+<link href="spring_run_jpe_production_procedure_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="spring_run_jpe_production_procedure_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="spring_run_jpe_production_procedure_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="spring_run_jpe_production_procedure_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="spring_run_jpe_production_procedure_files/libs/bootstrap/bootstrap-7a1ba01e1618e08d8f307002997fc2d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+
+
+<section id="spring-run-chinook-salmon-subyearling-juvenile-production-estimate-production-procedure" class="level1">
+<h1>Spring-run Chinook Salmon Subyearling Juvenile Production Estimate Production Procedure</h1>
+<p>Version 2027.1</p>
+<p>Prepared by:</p>
+<p>Brett Harvey (Department of Water Resources)</p>
+<p>Ashley Vizek (FlowWest)</p>
+<p>Submitted to California Department of Fish and Wildlife by the California Department of Water Resources on October 5, 2026 in partial satisfaction of Incidental Take Permit No.&nbsp;2081-2023-054-00, Condition of Approval 7.9.3.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>This document describes the steps that need to be performed annually to produce the annual Spring-run Juvenile Production Estimate (JPE) for subyearling outmigrants. The JPE is an annual forecast of the abundance and timing of juvenile spring-run Chinook salmon that are expected to enter the Sacramento-San Joaquin Delta from the Sacramento River basin during the upcoming outmigration season. The JPE is produced using a multi-model framework composed of six interactive models (Figure 1). Some of these models have different forms depending on whether they are producing a hindcast JPE (prior outmigration seasons), or a forecast JPE (current outmigration season). This document focuses on the forecast forms and describes the seasonal workflow for updating datasets, re-estimating model coefficients with updated datasets, and then running models in the appropriate sequence to produce annual JPE forecasts. The JPE framework is fully transparent through open and reproducible model code and datasets. The current season’s JPE forecast will be updated on a regular basis throughout the water year with the expectation of reducing uncertainty in the JPE forecast as more data become available. When the entire season’s outmigration data becomes available at the end of the season, the final JPE is essentially that year’s JPE hindcast.</p>
+<p>The inaugural JPE forecast will be produced for water year 2027 with the initial season’s estimate available starting January 2027. The 2027 JPE will assess only subyearling outmigrants, also referred to as young-of-the-year (YOY) outmigrants. All datasets and models for the 2027 JPE are YOY-specific; methods for separating YOY and yearlings in the SRJPE datasets are documented in the <a href="https://srjpe.github.io/SRJPEdata/articles/yearling_ruleset.html">Yearling Ruleset Article</a> on the SRJPEdata Github repository. Yearling outmigrant abundance will not be assessed because yearling monitoring and modeling frameworks are currently being developed for this purpose and historical yearling monitoring data is not sufficient for building models and estimating abundance. Future JPEs will continue to assess only young-of-the-year until monitoring and modeling are deemed sufficient by the Core Team to support a yearling JPE.</p>
+<p>The model code that will be used to produce the JPE 2027 is undergoing active development and models are being updated according to comments and suggestions provided by the independent peer review hosted by the Delta Stewardship Council in 2026 (<a href="https://deltacouncil.ca.gov/pdf/science-program/reports/2026-04-29-spring-run-juvenile-production-estimate-independent-peer-review-final-report.pdf">Chamberlain et al.&nbsp;2026</a>). Documentation of these updates is described below (JPE Model Descriptions, Datasets and Code section). In addition to these updates, there is also ongoing updates to the data management infrastructure used by monitoring programs to report new data to JPE datasets (see <a href="srjpe_data_management_plan.md">Spring-run JPE Data Management Plan</a>), and to the online code which is planned to allow increasingly linked and automated modeling steps to provide updated JPE forecasts throughout the outmigration season including linked and automated data and model output visualizations to inform potential future management processes reliant on the JPE forecasts. Planned automations will not all be in place for JPE 2027. This SOP describes the anticipated step-by-step semi-automated routine and schedule that will be used to produce JPE forecasts on a regular annual basis with the understanding that some of these automated steps will initially be performed manually to produce the inaugural 2027 JPE while long-term infrastructure is built and tested.</p>
+<p>Because this is the first year using the JPE framework, these procedures may need to be adapted during the 2027 outmigration season to fix technical issues and update the 2028 guidelines. Model updates for JPE 2028 will also include independent peer review comments that were not yet addressed for JPE 2027, and other possible proposed updates following the model structural update process described later in Section 2.1 of this document. The JPE modeling framework and documentation system was designed to accommodate these types of updates to ensure new information can be rapidly and transparently incorporated to improve future JPE forecasts.</p>
+<p>In addition to model updates, we anticipate this JPE Production Procedure document may also need updating based on lessons from the inaugural 2027 season and subsequent seasons or when the modeling process (order of operations, contacts, data repositories) is changed. This process will include initial review of updates by the JPE Core Team, followed by submittal of the updated document to CDFW for approval prior to implementation of the updated process.</p>
+</section>
+<section id="jpe-production-procedure" class="level2">
+<h2 class="anchored" data-anchor-id="jpe-production-procedure">JPE Production Procedure</h2>
+<p>The JPE Production Procedure (JPEPP) describes the steps, timelines, and responsible parties for producing the annual JPE. The steps include links to any repositories specific to that step. Repositories are on publicly accessible platforms and include the data repositories (e.g.&nbsp;EDI) that need to be updated by specified dates, and GitHub repositories containing the code to aggregate combined datasets as input to models, and code to refit model coefficients to new data and run models to produce the JPE. Many of these steps are automated or semi-automated, and more steps will be automated in the future to the extent reasonable and possible. The repositories are organized into a multi-layered documentation system with links to increasingly detailed information describing monitoring programs, datasets, models and model code used in the JPE forecast process. This layout accommodates the need to update datasets and refit models to the updated datasets without needing to update this overarching SOP or causing version control issues.</p>
+<section id="key-resources" class="level4">
+<h4 class="anchored" data-anchor-id="key-resources">Key Resources</h4>
+<ul>
+<li><a href="https://github.com/SRJPE">SRJPE GitHub Organization</a>: where all code and documentation for the JPE program is stored, versioned, and made accessible</li>
+<li><a href="srjpe_data_management_plan.md">Spring-run JPE Data Management Plan</a>: a working document that describes data sources and products as well as the full dataset and model system for the JPE. The SOP is a companion document.</li>
+<li><a href="https://github.com/SRJPE/SRJPEdata">SRJPEdata R package</a>: R data package for data inputs to JPE models. This package is in active development and will updated to include tagged releases and DOI associated with manuscript publication and JPE estimates.</li>
+<li><a href="https://github.com/SRJPE/SRJPEmodel">SRJPEmodel R package</a>: R package with functions for running models. This package is in active development.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/jpe_model_framework_schematic.png" class="img-fluid figure-img"></p>
+<figcaption>Schematic of the JPE model framework</figcaption>
+</figure>
+</div>
+<p><em>Figure 1. Schematic of the JPE model framework to provide context for the SOP.</em></p>
+</section>
+</section>
+<section id="regular-jpe-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="regular-jpe-workflow">Regular JPE Workflow</h2>
+<p>This describes the anticipated steps for producing the annual JPE beyond 2027 (Table 1, Figure 2). Further below we describe interim steps to produce JPE 2027 while automated pipelines are being established.</p>
+<section id="overview" class="level3">
+<h3 class="anchored" data-anchor-id="overview">Overview</h3>
+<p><em>Table 1. Summary of the phases of the JPE workflow.</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Season</strong></th>
+<th><strong>Timing</strong></th>
+<th><strong>Key Actions</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prior to the beginning of the forecast season (Pre-season)</td>
+<td>June–December</td>
+<td>Update SRJPEdata and EDI packages (where relevant), including discharge, water temperature, juvenile RST, genetics, acoustic telemetry from previous brood year, and adult escapement for current brood year. Refit submodels with updated data: BTSPAS-X, survival, PLAD, stock-recruit, inseason.</td>
+</tr>
+<tr class="even">
+<td>During the forecast season (Forecast)</td>
+<td>January–May of current outmigration season</td>
+<td>Update SRJPEdata weekly with juvenile RST and discharge data from the current year. Update tributary outmigrant estimates for the current brood year prior to running the forecast. Forecast JPE monthly.</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/jpe_workflow_timeline.png" class="img-fluid figure-img"></p>
+<figcaption>Schematic of the JPE workflow key actions and timeline</figcaption>
+</figure>
+</div>
+<p><em>Figure 2. Schematic of the JPE workflow key actions and timeline.</em></p>
+</section>
+<section id="annual-jpe-workflow-steps-timing-and-responsibilities" class="level3">
+<h3 class="anchored" data-anchor-id="annual-jpe-workflow-steps-timing-and-responsibilities">Annual JPE Workflow Steps, Timing, and Responsibilities</h3>
+<p>DWR or a DWR contractor (currently FlowWest) is responsible for overseeing the overall process described below and for performing any of the process steps not specifically assigned under that step.</p>
+<section id="pre-season-restructuring-optional-and-refitting-models-between-juvenile-outmigration-seasons-junedecember" class="level4">
+<h4 class="anchored" data-anchor-id="pre-season-restructuring-optional-and-refitting-models-between-juvenile-outmigration-seasons-junedecember">1. Pre-Season: Restructuring (optional) and Refitting Models between Juvenile Outmigration Seasons (June–December)</h4>
+<section id="update-datasets-in-srjpedata-package-annually-jun-dec" class="level5">
+<h5 class="anchored" data-anchor-id="update-datasets-in-srjpedata-package-annually-jun-dec">1.1 Update Datasets in SRJPEdata Package (annually Jun-Dec)</h5>
+<p>Data Stewards (Tables 2 and 3) are responsible for updating data repositories (typically EDI repositories) regularly throughout the year at a frequency dependent on data type and reporting needs. This data is pulled from repositories into the SRJPEdata package stored on GitHub (<a href="https://github.com/SRJPE/SRJPEdata">https://github.com/SRJPE/SRJPEdata</a>) for running models and reporting. At the end of each outmigration season, repositories for RST catch and efficiency, genetics, environmental data, and survival studies are updated to allow re-fitting of JPE models (step 1.3) prior to using the models to produce the next season’s JPE. Instructions and code to perform this annual data update are at <a href="https://github.com/SRJPE/SRJPEdata">SRJPEdata</a>. Refer to model repositories for guidance on refitting and running models (Table 4).</p>
+<p>Between December 1–15, the SR JPE Program Data Steward (currently FlowWest under contract to DWR) coordinates with Data Stewards from each monitoring program to complete the annual update of adult datasets with the current brood year’s estimates. The process and protocols for each program were established with Data Stewards and are documented in SRJPEdata (<a href="https://github.com/SRJPE/SRJPEdata/blob/main/data-raw/pull_data_scripts/pull_adult_data.R">pull_adult_data.R</a>). If adult data updates are not available, forecasts use modeled averages; however, if data becomes available before any subsequent forecast, it is used for those forecasts. There is currently no plan for an automated pipeline.</p>
+<p><em>Table 2. Data repository stewards and update frequency during each outmigration season based on SRJPEdata package pulls for JPE forecasts and other reporting.</em></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Repository</strong></th>
+<th><strong>Data Steward</strong></th>
+<th><strong>Update Frequency</strong></th>
+<th><strong>Pull Frequency</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adult (redd, holding, carcass, video monitoring)</td>
+<td>Data Stewards (see Table 3)</td>
+<td>Deer, Mill, and Yuba have published adult data on EDI. These repositories are typically updated annually. Data from other tributaries is provided to the Program Steward annually by December 1.</td>
+<td>Annually mid-December</td>
+</tr>
+<tr class="even">
+<td>Juvenile (Rotary Screw Trap; RST)</td>
+<td>Data Stewards (see Table 3)</td>
+<td>Programs on DataTackle update EDI packages weekly using an automated workflow. Programs not on DataTackle email the Program Steward EDI package updates on a biweekly basis.</td>
+<td>Weekly</td>
+</tr>
+<tr class="odd">
+<td>Genetics</td>
+<td>Sean Canfield (Sean.Canfield@water.ca.gov)</td>
+<td>It is expected that the genetics EDI package will be automated to update on a weekly or biweekly basis. This is the first season this package will be updated within season.</td>
+<td>Weekly</td>
+</tr>
+<tr class="even">
+<td>Acoustic Telemetry</td>
+<td>Ryan Revnak (Ryan.Revnak@wildlife.ca.gov) Casey Campos (Casey.Campos@water.ca.gov)</td>
+<td>Data publication and access is facilitated by <a href="https://www.ncei.noaa.gov/erddap/index.html">ERDDAPP</a> and assumed to be updated annually.</td>
+<td>Annually</td>
+</tr>
+<tr class="odd">
+<td>Flow</td>
+<td>USGS, CDEC Katie Lentz for Feather River flow data on publicly accessible (excellentzconsulting@outlook.com)</td>
+<td>Data on USGS and CDEC are assumed to be updated in near real-time.</td>
+<td>Monthly; data that are not publicly accessible are pulled annually</td>
+</tr>
+<tr class="even">
+<td>Temperature</td>
+<td>USGS, CDEC Natasha Wingerter for Battle and Clear temperature data (natasha_wingerter@fws.gov)</td>
+<td>Data on USGS and CDEC are assumed to be updated in near real-time.</td>
+<td>Monthly; Battle/Clear annually</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 3. Current Data Stewards responsible for updating repositories for RST data (annually, following the end of each outmigration season and prior to refitting models; and weekly within an outmigration season) and adult data (prior to running the JPE models for the upcoming outmigration season). Data that are not currently published are provided annually to the SR JPE Program Data Steward.</em></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Stream</strong></th>
+<th><strong>Monitoring Data Steward</strong></th>
+<th><strong>Data Repository Links</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Battle Creek</td>
+<td>Natasha Wingerter (<a href="mailto:natasha_wingerter@fws.gov">natasha_wingerter@fws.gov</a>) Gabby Moreno (<a href="mailto:gabriella_moreno@fws.gov">gabriella_moreno@fws.gov</a>) Melody Scarborough (melody_scarborough@fws.gov)</td>
+<td><a href="https://portal.edirepository.org/nis/mapbrowse?scope=edi&amp;identifier=1509">Battle &amp; Clear RST EDI Data Package</a> Adult data is not currently published</td>
+</tr>
+<tr class="even">
+<td>Butte Creek</td>
+<td>Grant Henley (<a href="mailto:grantton.henley@wildlife.ca.gov">grantton.henley@wildlife.ca.gov</a>) Anna Allison (anna.allison@wildlife.ca.gov)</td>
+<td><a href="https://portal.edirepository.org/nis/mapbrowse?scope=edi&amp;identifier=1497">Butte RST EDI Data Package</a> Adult data is not published</td>
+</tr>
+<tr class="odd">
+<td>Clear Creek</td>
+<td>Natasha Wingerter (natasha_wingerter@fws.gov) Teresa Urrutia (<a href="mailto:teresa_urrutia@fws.gov">teresa_urrutia@fws.gov</a>) Jacie Knight (jacie_knight@fws.gov)</td>
+<td><a href="https://portal.edirepository.org/nis/mapbrowse?scope=edi&amp;identifier=1509">Battle &amp; Clear RST EDI Data Package</a> Adult data is not published</td>
+</tr>
+<tr class="even">
+<td>Deer Creek</td>
+<td>Ryan Revnak (ryan.revnak@wildlife.ca.gov)</td>
+<td><a href="https://portal.edirepository.org/nis/mapbrowse?scope=edi&amp;identifier=1775">Deer &amp; Mill RST EDI Data Package</a> <a href="https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1672.1">Deer &amp; Mill Adult EDI Package</a></td>
+</tr>
+<tr class="odd">
+<td>Feather River</td>
+<td>Kassie Henley (kassie.henley@water.ca.gov)</td>
+<td><a href="https://portal.edirepository.org/nis/mapbrowse?scope=edi&amp;identifier=1239">Feather RST EDI Data Package</a> Adult data is not published</td>
+</tr>
+<tr class="even">
+<td>Mill Creek</td>
+<td>Ryan Revnak (ryan.revnak@wildlife.ca.gov)</td>
+<td><a href="https://portal.edirepository.org/nis/mapbrowse?scope=edi&amp;identifier=1775">Deer &amp; Mill RST EDI Data Package</a> <a href="https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1672.1">Deer &amp; Mill Adult EDI Package</a></td>
+</tr>
+<tr class="odd">
+<td>Yuba River</td>
+<td>Casey Campos (casey.campos@water.ca.gov)</td>
+<td><a href="https://portal.edirepository.org/nis/mapbrowse?scope=edi&amp;identifier=1529">Yuba RST EDI Data Package</a> <a href="https://portal.edirepository.org/nis/mapbrowse?scope=edi&amp;identifier=1707">Yuba Adult EDI Data Package</a></td>
+</tr>
+<tr class="even">
+<td>SR JPE Program Data Steward</td>
+<td>Ashley Vizek (<a href="mailto:avizek@flowwest.com">avizek@flowwest.com</a>) Liz Stebbins (lstebbins@flowwest.com)</td>
+<td>See Key Resources section</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="modifications-to-model-structure-and-code-as-needed-jun-aug" class="level5">
+<h5 class="anchored" data-anchor-id="modifications-to-model-structure-and-code-as-needed-jun-aug">1.2 Modifications to Model Structure and Code (as needed Jun-Aug)</h5>
+<p>Here we distinguish between model refits (step 1.3 below) which are the annual re-estimation of model coefficients using updated datasets, and model modifications which are structural changes to the models that may occur at multi-year intervals. Structural modification may include changes such as adding or removing covariates or broader changes to models or the modeling framework based on new information. Modifications to model structure is a separate process from producing the annual JPE and is documented in the <a href="process/model_modification_process.md">SR JPE Model Modification Process</a>. These modifications require more in depth review and approval than simple refitting of models. While model development leading to proposed modifications may be ongoing, translation of those modifications to the automated code used to produce the JPE is only implemented between outmigration seasons following approval. Structural code modifications are completed during the “off season” prior to refitting the models (step 1.3) for use in the following season’s JPE forecasts. The implementation of structural model modifications into the code is tracked as an updated version of SRJPEmodel package, where model code is functionalized. Prior versions are maintained on the SRJPE repository for reference.</p>
+</section>
+<section id="refit-models-annually-aug-nov" class="level5">
+<h5 class="anchored" data-anchor-id="refit-models-annually-aug-nov">1.3 Refit Models (annually Aug-Nov)</h5>
+<p>Following updating of datasets with the previous year’s data (and current brood year’s adult escapement) and any model structure modifications, updated datasets are used to refit models and produce re-estimated model coefficients. Each of the following models are updated:</p>
+<ul>
+<li><strong>BTSPAS-X</strong> — estimates site-specific juvenile outmigrant abundance passing rotary screw trap (RST) sites based on catch, efficiency trial, and environmental data</li>
+<li><strong>PLAD</strong> — estimates or forecasts (depending on application) RST site-specific run-type proportions for weekly juvenile abundance estimates from BTSPAS-X based on spawner abundance, juvenile fork length, genetics, and environmental data</li>
+<li><strong>Stock-Recruit</strong> — forecasts tributary-specific annual spring-run outmigrant abundance passing tributary RST site based on RST abundance, PLAD run type, spawner abundance and environmental data, including potentially forecasted environmental data</li>
+<li><strong>Inseason Outmigrant</strong> — estimates or forecasts (depending on application) tributary-specific spring-run outmigration timing and abundance based on RST abundance (including to-date within season weekly estimates), PLAD run-type and fork length (including forecasts for future weeks of the current season), and environmental data, including potentially forecasted environmental data</li>
+<li><strong>Survival and Travel Time</strong> — estimates or forecasts (depending on application) survival and travel time from tributary RST sites to the point of Delta entry based on survival data and environmental data, including potentially within season survival study data and forecasted environmental data</li>
+</ul>
+<p>Details on how to refit models are in the individual model code repositories. Most models are refit by running scripts in the <a href="https://github.com/SRJPE/runSRJPE">runSRJPE</a> repository and refit versions are then stored in Google Drive (ultimately CNRA Azure data storage).</p>
+<p>Currently all models have a repository where model code is versioned and documented. These individual model repositories were envisioned to be linked to manuscript publications; however, manuscripts are still in development. All models will eventually be functionalized and documented in an R package (SRJPEmodel). The runSRJPE repository is where models are run for the SR JPE forecast, and as model code is functionalized the runSRJPE repository is also updated (Table 4).</p>
+<p><em>Table 4. GitHub repositories for model code versioning and documentation.</em></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Model</strong></th>
+<th><strong>Repository Name</strong></th>
+<th><strong>Repository Link</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BTSPAS-X*</td>
+<td>SRJPE/bt-spas-x</td>
+<td><a href="https://github.com/SRJPE/bt-spas-x">https://github.com/SRJPE/bt-spas-x</a></td>
+</tr>
+<tr class="even">
+<td>PLAD*</td>
+<td>SRJPE/plad</td>
+<td><a href="https://github.com/SRJPE/plad">https://github.com/SRJPE/plad</a></td>
+</tr>
+<tr class="odd">
+<td>Stock-recruit*</td>
+<td>SRJPE/stock-recruit</td>
+<td><a href="https://github.com/SRJPE/stock-recruit">https://github.com/SRJPE/stock-recruit</a></td>
+</tr>
+<tr class="even">
+<td>Inseason*</td>
+<td>SRJPE/in-season</td>
+<td><a href="https://github.com/SRJPE/in-season">https://github.com/SRJPE/in-season</a></td>
+</tr>
+<tr class="odd">
+<td>Survival and Travel time*</td>
+<td>SRJPE/survival-travel-time</td>
+<td><a href="https://github.com/SRJPE/survival-travel-time">https://github.com/SRJPE/survival-travel-time</a></td>
+</tr>
+<tr class="even">
+<td>Integrated Model</td>
+<td>SRJPE/runSRJPE</td>
+<td><a href="https://github.com/SRJPE/runSRJPE">https://github.com/SRJPE/runSRJPE</a></td>
+</tr>
+<tr class="odd">
+<td>SRJPEmodel</td>
+<td>SRJPE/SRJPEmodel R package with functionalized model code (in active development)</td>
+<td><a href="https://github.com/SRJPE/SRJPEmodel">https://github.com/SRJPE/SRJPEmodel</a></td>
+</tr>
+</tbody>
+</table>
+<p>**Note that these repositories were developed as a companion to model manuscripts. These repositories are currently private and will be made public when manuscripts are published. All code used to produce the SRJPE forecast is contained in runSRJPE and is publicly available.*</p>
+</section>
+<section id="review-model-fits-annually-sep-oct" class="level5">
+<h5 class="anchored" data-anchor-id="review-model-fits-annually-sep-oct">1.4 Review Model Fits (annually Sep-Oct)</h5>
+<p>After model fits are updated, each fit is reviewed by the designated model lead to verify automated code functioned correctly (Table 5). The refitting process and fit checks are expected to become more automated and routine over time as models stabilize, potentially allowing review to be delegated to a specific individual. Following review, lead modelers record the model fit as “reviewed and approved.” Model output <a href="model_output_storage_wy2027.md">storage</a> and versioning information will be stored in the DWR JPE Azure subscription (this may be delayed for the January 2027 JPE as we work out subscription details). Each forecast will be referred to simply by the forecast year and month (e.g.&nbsp;2027, January forecast), and will be annotated with the model code version and data package used to produce it (e.g.&nbsp;model version 1.0, data package 1.0). The SR JPE Program Data Steward (currently FlowWest) is responsible for ensuring the designated reviewers have reviewed and approved the fits.</p>
+<p><em>Table 5. Model leads and contact information for model fit review (step 1.4).</em></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Model</strong></th>
+<th><strong>Reviewer(s)</strong></th>
+<th><strong>Contact Information</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BTSPAS-X</td>
+<td>Bill Pine (ICF) Liz Stebbins (FlowWest)</td>
+<td><a href="mailto:wepine@protonmail.com">wepine@protonmail.com</a> <a href="mailto:lstebbins@flowwest.com">lstebbins@flowwest.com</a></td>
+</tr>
+<tr class="even">
+<td>PLAD</td>
+<td>Noble Hendrix (QEDA)</td>
+<td>noble@qedaconsulting.com</td>
+</tr>
+<tr class="odd">
+<td>Stock-recruit</td>
+<td>Bill Pine (ICF) Liz Stebbins (FlowWest)</td>
+<td><a href="mailto:wepine@protonmail.com">wepine@protonmail.com</a> <a href="mailto:lstebbins@flowwest.com">lstebbins@flowwest.com</a></td>
+</tr>
+<tr class="even">
+<td>Inseason</td>
+<td>Alex Vaisval (DWR) Noble Hendrix (QEDA)</td>
+<td><a href="mailto:alexander.vaisval@water.ca.gov">alexander.vaisval@water.ca.gov</a> <a href="mailto:noble@qedaconsulting.com">noble@qedaconsulting.com</a></td>
+</tr>
+<tr class="odd">
+<td>Survival</td>
+<td>Flora Cordoleani (NMFS) Bill Pine (ICF)</td>
+<td><a href="mailto:flora.cordoleani@noaa.gov">flora.cordoleani@noaa.gov</a> <a href="mailto:wepine@protonmail.com">wepine@protonmail.com</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="serial-jpe-forecasts-januarymay" class="level4">
+<h4 class="anchored" data-anchor-id="serial-jpe-forecasts-januarymay">2. Serial JPE Forecasts (January–May)</h4>
+<p>Tributary stock-recruit relationships serve as priors for the tributary-specific JPE forecasts. Decisions about how the stock-recruit is run when adult data is not available are documented with the forecast report.</p>
+<p>Serial JPE forecasts are produced monthly on the about the 15th of January, February, March, April, and May (the exact might shift to best align with a full Julian week). This reporting frequency may change based on management input. Each of the following steps are repeated monthly to provide an updated JPE forecast.</p>
+<p>Refer to runSRJPE for more details on running forecast models (Table 4).</p>
+<section id="update-data-in-srjpedata-package" class="level5">
+<h5 class="anchored" data-anchor-id="update-data-in-srjpedata-package">2.1 Update Data in SRJPEdata Package</h5>
+<p>As close to the forecast date as possible (typically the week prior to the forecast), pull the most current weekly RST and discharge data into SRJPEdata. Refer to <a href="https://github.com/SRJPE/SRJPEdata">SRJPEdata</a> for update instructions.</p>
+</section>
+<section id="run-tributary-specific-jpe-forecast-models" class="level5">
+<h5 class="anchored" data-anchor-id="run-tributary-specific-jpe-forecast-models">2.2 Run Tributary-Specific JPE Forecast Models</h5>
+<p>After in-season data are updated:</p>
+<ol type="1">
+<li>Use BTSPAS-X and PLAD models to produce weekly spring-run outmigrant abundance estimates for the weeks prior to the forecast date.</li>
+<li>Use the Inseason Outmigrant models to forecast weekly tributary-specific outmigrant abundances based on weekly spring-run outmigrant abundance estimates from step 1, environmental data, and current season’s adult data (adult data may be used directly as a covariate or via priors from the Stock-Recruit based JPE forecasts).</li>
+<li>Use PLAD models to estimate fork length distributions for each forecast week.</li>
+<li>Use the Survival/Travel Time models to forecast the survival rate and arrival timing at the Delta of weekly outmigrant groups based on weekly outmigrant abundances from step 2 and fork lengths from step 3.</li>
+<li>Sum the tributary-specific forecasted weekly abundances and arrival timing to forecast the Sacramento River basin-wide spring-run JPE.</li>
+</ol>
+<p>Refer to the model repositories for more details on running forecast models.</p>
+</section>
+<section id="review-inseason-forecasts" class="level5">
+<h5 class="anchored" data-anchor-id="review-inseason-forecasts">2.3 Review Inseason Forecasts</h5>
+<p>Prior to issuing the forecast on the 15th, forecast results are reviewed and recorded as “approved” by model leads in the metadata documentation for each forecast as a certification that automated model code functioned correctly. The SR JPE Program Data Steward (currently FlowWest) ensures that model leads review and approve the JPE forecasts by the forecast deadline. This review step is expected to become more automated as the workflow matures. The metadata documentation will be stored in the CNRA Azure model database (named “jpemodelresults”) with the model versions used for each forecast.</p>
+<p><em>Table 6. Model run schedule.</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Model</strong></th>
+<th><strong>Reviewers</strong></th>
+<th><strong>Run Frequency</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stock-recruit forecast</td>
+<td>JPE Modeling Team</td>
+<td>January 1</td>
+</tr>
+<tr class="even">
+<td>BTSPAS-X in-season abundance</td>
+<td>no review</td>
+<td>Monthly for 15th of January – May forecasts</td>
+</tr>
+<tr class="odd">
+<td>PLAD in-season run ID</td>
+<td>no review</td>
+<td>Monthly for 15th of January – May forecasts</td>
+</tr>
+<tr class="even">
+<td>Integrated Model JPE forecasts (Inseason + PLAD + Survival)</td>
+<td>JPE Modeling Team</td>
+<td>Monthly for 15th of January – May forecasts</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="approval-process" class="level4">
+<h4 class="anchored" data-anchor-id="approval-process">Approval Process</h4>
+<p>For review steps 1.4 and 2.3 above, Modeling Team reviewer(s) must assign one of two statuses:</p>
+<ul>
+<li>Pending approval — the output requires revision before it can be used.</li>
+<li>Approved — the model lead for each model within the Modeling Team has reviewed the output and confirmed it is ready for use in JPE forecasting.</li>
+</ul>
+<p>For pending status, the reviewer must detail any needed revisions prior to re-review. Status, version, reviewer information, and if pending the needed revisions are recorded alongside each model fit or forecast output in the data store. This versioning record provides an audit trail and supports reproducibility across JPE production years.</p>
+</section>
+<section id="annual-jpe-reports" class="level4">
+<h4 class="anchored" data-anchor-id="annual-jpe-reports">Annual JPE Reports</h4>
+<p>The JPE forecasts are communicated as a Quarto report with figures and explanatory text which may eventually be accompanied by an interactive R Shiny application. The report documents the model and dataset versions used for each forecast, which are available on the repositories along with the most current model documentation, manuscripts or draft manuscripts. The report provides links to the appropriate repositories. The initial report of the season issued on January 15 is augmented monthly as new JPE forecasts are issued using up-to-date in-season data. The template for the monthly report will be iteratively updated based on feedback from the Core Team and other users. A companion dashboard with links to the JPE reports and related information should be available midway through the 2027 outmigration season, and will update regularly with the latest monitoring information and JPE forecasts.</p>
+</section>
+</section>
+<section id="jpe-model-descriptions-datasets-and-code" class="level3">
+<h3 class="anchored" data-anchor-id="jpe-model-descriptions-datasets-and-code">JPE Model Descriptions, Datasets and Code</h3>
+<p>There are five submodels in the JPE — BTSPAS-X, survival (and travel time), PLAD, stock recruit, and Inseason Outmigrant — all of which come together in the JPE Integrated Model. The JPE model suite underwent two interagency reviews in 2024 and 2025, resulting in a modeling approach approved by the interagency JPE Core Team in June of 2025. The approved approach was described in a set of documents, which were then submitted to an independent peer review organized by the Delta Stewardship Council in the winter of 2026. The 2027 JPE forecasts and weekly outmigrant abundance estimates are produced using the modeling framework selected by the JPE Core Team in June 2025 as described in the <a href="https://deltacouncil.ca.gov/delta-science-program/spring-run-juvenile-production-estimate-independent-peer-review">2026 Independent Peer Review</a> materials with modifications to models following immediately actionable recommendations from the independent peer review. Modifications are listed for each model in the model_updates.md markdown file accessible on the landing page for each model repository linked below. As models are updated, repositories are being continuously updated to functionalize model code and automate data retrieval and model runs on a regular automated schedule (see Table 4 for model repository links).</p>
+<p>Model modifications based on the Independent Peer Review panel recommendations will eventually be described in peer-reviewed journals. As journal articles are published, they will replace the model descriptions submitted to the 2026 Independent Peer Review and become the definitive model descriptions. This will be documented in the model_updates.md file in the <a href="https://github.com/SRJPE/runSRJPE">runSRJPE</a> repository.</p>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Chamberlain, C., G. Ruggerone, K. Vasbinder, J. Olden, C. Schwarz. 2026. Spring-Run Juvenile Production Estimate Independent Peer Review: A Report to the Delta Science Program. Delta Science Program. <a href="https://deltacouncil.ca.gov/pdf/science-program/reports/2026-04-29-spring-run-juvenile-production-estimate-independent-peer-review-final-report.pdf">https://deltacouncil.ca.gov/pdf/science-program/reports/2026-04-29-spring-run-juvenile-production-estimate-independent-peer-review-final-report.pdf</a>. Accessed July 17, 2026.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
